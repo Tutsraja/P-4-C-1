@@ -1,212 +1,96 @@
-# P-4-C-1
-1.4. Adaptive Landing Page for Different Devices (2 hours) Develop an adaptive landing page that adjusts its layout and content based on the user's device. Use HTML5, CSS3, and JavaScript to detect the device type and display the appropriate content. Employ media queries and responsive design techniques to ensure the page looks great on all devices.
+Here is a ready-to-use `README.md` for your **Adaptive Landing Page** built with HTML5, CSS3, and JavaScript. You can copy and paste this directly into your GitHub repository.
 
-Program:
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adaptive Landing Page</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <h1>Welcome to Our Service</h1>
-        <p id="deviceType"></p>
-    </header>
-    <main>
-        <section id="hero">
-            <h2 id="heroTitle">Discover Our Solutions</h2>
-            <p id="heroDescription">We provide top-notch solutions tailored to your needs.</p>
-        </section>
-        <section id="features">
-            <h2>Features</h2>
-            <div id="featureList">
-                <!-- Features will be dynamically inserted here -->
-            </div>
-        </section>
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <p>Get in touch with us for more information.</p>
-            <form id="contactForm">
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="4" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-        </section>
-    </main>
-    <footer>
-        <p align="center"><a href="https://www.tutsraja.com/"> Tuts Raja </a>&copy; 2026 Our Service</p>
-    </footer>
-    <script src="script.js"></script>
-</body>
-</html>
+```markdown
+# Adaptive Landing Page for Different Devices
 
-Script:-
-// Function to detect device type
-function detectDevice() {
-    var deviceTypeElement = document.getElementById('deviceType');
-    var featureList = document.getElementById('featureList');
+An **Adaptive Landing Page** built with **HTML5**, **CSS3**, and **vanilla JavaScript** that detects the user's screen size and dynamically adjusts both the displayed content (device message and feature cards) and the page layout across mobile, tablet, and desktop viewports.
 
-    if (window.innerWidth < 768) {
-        deviceTypeElement.textContent = "You are using a mobile device.";
-        // Example mobile features
-        featureList.innerHTML = `
-            <div class="feature">Mobile Feature 1</div>
-            <div class="feature">Mobile Feature 2</div>
-        `;
-    } else if (window.innerWidth < 1024) {
-        deviceTypeElement.textContent = "You are using a tablet.";
-        // Example tablet features
-        featureList.innerHTML = `
-            <div class="feature">Tablet Feature 1</div>
-            <div class="feature">Tablet Feature 2</div>
-            <div class="feature">Tablet Feature 3</div>
-        `;
-    } else {
-        deviceTypeElement.textContent = "You are using a desktop.";
-        // Example desktop features
-        featureList.innerHTML = `
-            <div class="feature">Desktop Feature 1</div>
-            <div class="feature">Desktop Feature 2</div>
-            <div class="feature">Desktop Feature 3</div>
-            <div class="feature">Desktop Feature 4</div>
-        `;
-    }
-}
+---
 
-// Detect device type on load and resize
-window.onload = detectDevice;
-window.onresize = detectDevice;
+## Features
+
+- **Dynamic Device Detection (`script.js`)**: Automatically identifies whether the user is on a **mobile**, **tablet**, or **desktop** viewport using `window.innerWidth` on page load (`window.onload`) and live window resizing (`window.onresize`).
+- **Adaptive Feature Content**: Dynamically injects tailored feature cards into `#featureList` based on the detected device:
+  - **Mobile (`< 768px`)**: 2 mobile-focused features
+  - **Tablet (`768px – 1023px`)**: 3 tablet-focused features
+  - **Desktop (`>= 1024px`)**: 4 desktop-focused features
+- **Responsive Layout & Media Queries (`styles.css`)**: Uses Flexbox and CSS media queries to adapt the feature grid direction and scale hero typography (`#heroTitle` and `#heroDescription`) and alignment across screen sizes.
+- **Contact Form Section**: Includes a clean, styled contact form with required `Name`, `Email`, and `Message` fields.
+- **Zero-Build Setup**: Pure front-end HTML, CSS, and JavaScript with no external frameworks or build tools required.
+
+---
+
+## Tech Stack
+
+- **HTML5** – Semantic structure (`<header>`, `<main>`, `<section>`, `<form>`, `<footer>`)
+- **CSS3** – Flexbox layout, styling, and responsive `@media` queries (`styles.css`)
+- **JavaScript (DOM API)** – Viewport detection and dynamic content rendering (`script.js`)
+
+---
+
+## Breakpoints Overview
+
+| Device Type | Viewport Width | Features Displayed | Layout Adjustments |
+| :--- | :--- | :--- | :--- |
+| **Mobile** | `< 768px` | 2 (`Mobile Feature 1–2`) | Centered hero, stacked/wrapped flex layout |
+| **Tablet** | `768px – 1023px` | 3 (`Tablet Feature 1–3`) | Horizontal flex row for features |
+| **Desktop** | `>= 1024px` | 4 (`Desktop Feature 1–4`) | Left-aligned hero, larger title (`2.5em`) & description (`1.5em`) |
+
+---
+
+## Project Structure
+
+```text
+adaptive-landing-page/
+├── index.html   # Main landing page markup
+├── styles.css   # Responsive styling and media queries
+├── script.js    # Device detection and dynamic feature rendering
+└── README.md    # Project documentation
+
+```
+
+---
+
+## Getting Started
+
+1. **Clone the repository**
+```bash
+git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+
+```
 
 
-Styles:-
-/* Basic reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+2. **Ensure consistent filenames**
+* Confirm that the CSS and JS files are named `styles.css` and `script.js` (lowercase) to match the references in `index.html`.
 
-/* Styling for the header */
-header {
-    background-color: lightcoral;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
 
-/* Styling for the main content */
-main {
-    padding: 20px;
-    background-color: #f9f9f9;
-}
-
-/* Styling for the hero section */
-#hero {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-#heroTitle {
-    font-size: 2em;
-    margin-bottom: 10px;
-}
-
-#heroDescription {
-    font-size: 1.2em;
-}
-
-/* Styling for the features section */
-#features {
-    margin-bottom: 20px;
-}
-
-#featureList {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.feature {
-    background-color: white;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    flex: 1;
-}
-
-/* Styling for the contact form */
-#contactForm {
-    display: flex;
-    flex-direction: column;
-}
-
-#contactForm label {
-    margin-top: 10px;
-}
-
-#contactForm input, 
-#contactForm textarea {
-    margin-top: 5px;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-}
-
-#contactForm button {
-    margin-top: 10px;
-    padding: 10px 20px;
-    background-color: lightcoral;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
-}
-
-#contactForm button:hover {
-    background-color: darkred;
-}
-
-/* Styling for the footer */
-a, footer {
-    text-align: center;
-    padding: 10px;
-    background-color: #333;
-    color: white;
-    text-decoration: none;
-}
-
-/* Media Queries for responsiveness */
-
-/* For tablets and larger devices */
-@media (min-width: 768px) {
-    #featureList {
-        flex-direction: row;
-    }
-}
-
-/* For desktops and larger devices */
-@media (min-width: 1024px) {
-    #hero {
-        text-align: left;
-    }
-
-    #heroTitle {
-        font-size: 2.5em;
-    }
-
-    #heroDescription {
-        font-size: 1.5em;
-    }
-}
+3. **Open and test responsiveness**
+* Open `index.html` in your browser.
+* Resize the browser window (or use **DevTools → Toggle Device Toolbar**) to see the device label, feature count, and hero styling adapt in real time.
 
 
 
+---
 
+## Notes on Current Implementation
 
+* **CSS Reset**: In `styles.css`, change the `- {` selector at the top to `* {` so the universal reset applies properly across all elements.
+* **Footer Link Scope**: The rule `a, footer` styles all `<a>` tags with a dark background. If you add links inside the main page later, consider changing it to `footer, footer a`.
+* **Contact Form Handling**: Currently, the form uses standard HTML5 validation without a submit handler. You can add a JavaScript `submit` event listener or connect it to a backend/form service to handle submissions.
+
+---
+
+## License
+
+This project is open for educational and personal use.
+
+© 2026 [Tuts Raja](https://www.tutsraja.com/) Our Service
+
+```
+
+*(Remember to replace `<your-username>` and `<your-repo-name>` with your actual GitHub repository details.)*
+
+<FollowUp label="Want me to clean up your Adaptive Landing Page code with the CSS fixes and a working form confirmation message?" query="Update my Adaptive Landing Page HTML, CSS, and JavaScript to fix the CSS reset, scope the footer link styles, and add a JavaScript confirmation message when the contact form is submitted."/>
+
+```
